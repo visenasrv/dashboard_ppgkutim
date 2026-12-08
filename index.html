@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dashboard PPG Kutai Timur">
 <meta name="twitter:image" content="https://dashboardppgkutim.vercel.app/og-image.jpg">
+<link rel="preload" href="logo.png" as="image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
@@ -77,6 +78,16 @@ document.getElementById('tabs').addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
+// Setelah tab pertama selesai dimuat, siapkan tab lain di latar belakang agar perpindahan tab instan
+function warm(){
+  IDS.forEach((k,n)=>{
+    const f=document.getElementById('f-'+k);
+    if(!f.src) setTimeout(()=>{ if(!f.src) f.src=f.dataset.src; }, 600*n);
+  });
+}
+const first=document.querySelector('iframe.on');
+const go=()=>('requestIdleCallback' in window?requestIdleCallback(warm,{timeout:4000}):setTimeout(warm,1500));
+if(first) first.addEventListener('load',go,{once:true}); else go();
 </script>
 </body>
 </html>
