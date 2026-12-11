@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard PPG Kutai Timur</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Pantau laporan bimbingan orang tua, muda/i, dan kelas reguler PPG Kutai Timur dalam satu tempat.">
+<meta name="description" content="Pantau laporan bimbingan orang tua, muda/i, kelas reguler, dan KBM desa PPG Kutai Timur dalam satu tempat.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PPG Kutai Timur">
 <meta property="og:title" content="Dashboard PPG Kutai Timur">
-<meta property="og:description" content="Pantau laporan bimbingan orang tua, muda/i, dan kelas reguler dalam satu tempat.">
+<meta property="og:description" content="Pantau laporan bimbingan orang tua, muda/i, kelas reguler, dan KBM desa dalam satu tempat.">
 <meta property="og:url" content="https://dashboardppgkutim.vercel.app/">
 <meta property="og:image" content="https://dashboardppgkutim.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 .brand img{height:48px;width:auto;flex:none}
 .brand h1{font-size:17px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .brand p{font-size:12px;color:var(--green-deep);font-weight:600;margin-top:2px}
-nav{display:flex;gap:8px;max-width:940px;margin:12px auto 0;padding:5px;background:#EEF4E0;border-radius:16px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:940px;margin:12px auto 0;padding:5px;background:#EEF4E0;border-radius:16px}
 nav button{flex:1 1 0;font:inherit;font-size:14.5px;font-weight:700;color:#4a5a3f;background:transparent;border:0;border-radius:12px;padding:12px 8px;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s,color .15s}
 nav button:hover{background:#fff;color:var(--ink)}
 nav button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(18,23,18,.28)}
@@ -39,6 +39,7 @@ nav button.on::after{content:"";display:block;height:3px;width:22px;margin:5px a
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
 iframe.on{display:block}
+@media (max-width:480px){nav button{font-size:13px;padding:11px 4px}}
 @media (min-width:700px){.brand img{height:58px}.brand h1{font-size:21px}.brand p{font-size:13px}header{padding-left:24px;padding-right:24px}nav button{font-size:15.5px;padding:14px 10px}}
 </style>
 </head>
@@ -52,15 +53,19 @@ iframe.on{display:block}
     <button data-id="bimbingan" role="tab">Orang Tua</button>
     <button data-id="muda-mudi" role="tab">Muda/i</button>
     <button data-id="kelas-reguler" role="tab">Kelas Reguler</button>
+    <button data-id="kbm-desa" role="tab">KBM Desa</button>
+    <button data-id="kbm-klp" role="tab">KBM Kelompok</button>
   </nav>
 </header>
 <main>
   <iframe id="f-bimbingan" title="Bimbingan dan Monitoring Orang Tua Generus" data-src="dashboards/bimbingan.html"></iframe>
   <iframe id="f-muda-mudi" title="Laporan Muda/i Kelompok" data-src="dashboards/muda-mudi.html"></iframe>
   <iframe id="f-kelas-reguler" title="Laporan Kelas Reguler" data-src="dashboards/kelas-reguler.html"></iframe>
+  <iframe id="f-kbm-desa" title="Laporan KBM Desa" data-src="dashboards/kbm-desa.html"></iframe>
+  <iframe id="f-kbm-klp" title="Laporan KBM Kelompok" data-src="dashboards/kbm-klp.html"></iframe>
 </main>
 <script>
-const IDS=['bimbingan','muda-mudi','kelas-reguler'];
+const IDS=['bimbingan','muda-mudi','kelas-reguler','kbm-desa','kbm-klp'];
 function show(id){
   if(!IDS.includes(id)) id=IDS[0];
   IDS.forEach(k=>{

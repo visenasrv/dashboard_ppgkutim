@@ -1,6 +1,6 @@
 # Dashboard PPG Kutai Timur
 
-Satu halaman berisi 3 dashboard (tab): Orang Tua (Bimbingan & Monitoring), Muda/i, Kelas Reguler.
+Satu halaman berisi 5 dashboard (tab): Orang Tua (Bimbingan & Monitoring), Muda/i, Kelas Reguler, KBM Desa, KBM Kelompok.
 
 ```
 index.html          <- halaman utama (link yang dibagikan)
@@ -9,6 +9,8 @@ dashboards/
   bimbingan.html
   muda-mudi.html
   kelas-reguler.html
+  kbm-desa.html
+  kbm-klp.html
 ```
 
 ## Pasang di GitHub Pages
